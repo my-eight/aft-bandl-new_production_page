@@ -12,13 +12,10 @@
 
 .production--v2 .production__headline .production__brand {
   display: block;
-  color: var(--production-green);
-  font: inherit;
-  font-size: 1.12em;
-  font-weight: 600;
-  line-height: 1;
-  text-transform: none;
-  white-space: nowrap;
+  width: min(4em, 100%);
+  height: auto;
+  margin-block-start: .12em;
+  font-size: inherit;
 }
 
 .production--v2 .production__intro > .production__note {
