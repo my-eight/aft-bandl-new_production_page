@@ -10,6 +10,12 @@
   align-self: end;
 }
 
+.production--v2 .production__headline .production__brand {
+  color: var(--production-green);
+  text-transform: none;
+  white-space: nowrap;
+}
+
 .production--v2 .production__intro > .production__note {
   grid-area: note;
   margin: 0;
