@@ -12,6 +12,26 @@
     shell.addEventListener("submit", (event) => event.preventDefault());
   }
 
+  const directions = page.querySelector(".production--v2 .production__index");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  directions?.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || reducedMotion.matches
+        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
+
+    event.preventDefault();
+    if (window.location.hash !== link.hash) window.history.pushState(null, "", link.hash);
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   const mobileHeader = window.matchMedia("(max-width: 1200px)");
   const mobileFooter = window.matchMedia("(max-width: 992px)");
   const search = header.querySelector("[data-search='main']");
