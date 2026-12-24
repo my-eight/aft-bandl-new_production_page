@@ -90,16 +90,13 @@
 
   const counter = form.querySelector("[data-quiz-count]");
   const progress = form.querySelector("[data-quiz-progress]");
+  const progressRow = form.querySelector("[data-quiz-progress-row]");
+  const navigation = form.querySelector("[data-quiz-nav]");
   const back = form.querySelector("[data-quiz-back]");
   const next = form.querySelector("[data-quiz-next]");
   const error = form.querySelector("[data-quiz-error]");
   const result = form.querySelector("[data-quiz-result]");
   const resultHeading = form.querySelector("[data-quiz-result-heading]");
-  const mail = form.querySelector("[data-quiz-mail]");
-  const emailDestination = mail.getAttribute("href");
-  const summary = form.querySelector("[data-quiz-summary]");
-  const preview = form.querySelector("[data-quiz-preview]");
-  const copyStatus = form.querySelector("[data-quiz-copy-status]");
   const header = document.querySelector("[data-header='main']");
   const { name, phone, email } = form.elements;
   const contactFields = [name, phone, email];
@@ -195,6 +192,16 @@
 
   contacts.addEventListener("input", () => validateContacts());
 
+  function focusView(heading, scrollTarget) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    const headerBottom = header.getBoundingClientRect().bottom;
+    if (scrollTarget.getBoundingClientRect().top < headerBottom + 8
+        || heading.getBoundingClientRect().bottom > window.innerHeight) {
+      scrollTarget.scrollIntoView({ block: "start" });
+    }
+  }
+
   function showStep(index, moveFocus = true) {
     current = index;
     steps.forEach((step, position) => {
@@ -202,20 +209,15 @@
     });
     counter.textContent = `Шаг ${index + 1} из ${steps.length}`;
     progress.value = index + 1;
+    progressRow.hidden = false;
+    navigation.hidden = false;
     back.hidden = index === 0;
-    next.textContent = index === last ? "Подготовить письмо" : "Далее";
+    next.textContent = index === last ? "Отправить заявку" : "Далее";
     error.textContent = "";
     result.hidden = true;
 
     if (moveFocus) {
-      const step = steps[index];
-      const legend = step.querySelector("legend");
-      legend.tabIndex = -1;
-      legend.focus({ preventScroll: true });
-      const bounds = legend.getBoundingClientRect();
-      if (bounds.top < header.getBoundingClientRect().bottom || bounds.bottom > window.innerHeight) {
-        step.scrollIntoView({ block: "start" });
-      }
+      focusView(steps[index].querySelector("legend"), progressRow);
     }
   }
 
@@ -227,7 +229,6 @@
   form.addEventListener("input", (event) => {
     const field = event.target;
     error.textContent = "";
-    result.hidden = true;
     if (field.type !== "checkbox") return;
 
     const step = field.closest("fieldset");
@@ -250,6 +251,7 @@
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!result.hidden) return;
     if (current < last) {
       const group = steps[current];
       if (!group.querySelector("input[type='checkbox']:checked")) {
@@ -267,37 +269,23 @@
       return;
     }
 
-    const answers = questions.map((question, index) => {
-      const step = steps[index];
-      const choices = [...step.querySelectorAll("input[type='checkbox']:checked")].map(choice => choice.value);
-      const detail = step.querySelector("[data-quiz-detail]")?.value.trim();
-      return [question.title, choices.join(", "), detail].filter(Boolean).join("\n");
-    });
-    const contactLines = [...contacts.querySelectorAll("input, textarea")].flatMap((field) => {
-      const value = field.value.trim();
-      return value ? [`${field.labels[0].textContent.trim()}: ${value}`] : [];
-    });
-    const subject = "Запрос на расчёт вышивки Bandl";
-    const letter = [subject, ...answers, ["Контакты", ...contactLines].join("\n")].join("\n\n");
-
-    summary.value = letter;
-    const mailBody = letter.replace(/\n/g, "\r\n");
-    mail.href = `${emailDestination}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
-    preview.open = false;
-    copyStatus.textContent = "";
+    contacts.hidden = true;
+    progressRow.hidden = true;
+    navigation.hidden = true;
     result.hidden = false;
-    resultHeading.focus();
+    focusView(resultHeading, result);
   });
 
-  form.querySelector("[data-quiz-copy]").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(summary.value);
-      copyStatus.textContent = "Текст заявки скопирован.";
-    } catch {
-      preview.open = true;
-      summary.select();
-      copyStatus.textContent = "Текст выделен. Скопируйте его из поля заявки.";
-    }
+  form.querySelector("[data-quiz-restart]").addEventListener("click", () => {
+    form.reset();
+    if (phoneMask) phoneMask.value = "";
+    contactsSubmitted = false;
+    visitedContacts.clear();
+    contactFields.forEach(field => setContactError(field, ""));
+    form.querySelectorAll("[data-quiz-detail]").forEach(field => {
+      field.closest("label").hidden = false;
+    });
+    showStep(0);
   });
 
   showStep(0, false);

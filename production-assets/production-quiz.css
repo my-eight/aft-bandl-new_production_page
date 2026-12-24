@@ -38,6 +38,11 @@
   font-weight: 500;
 }
 
+.production-quiz__progress,
+.production-quiz__result {
+  scroll-margin-top: var(--production-anchor-offset, 114px);
+}
+
 .production-quiz__progress progress {
   appearance: none;
   display: block;
@@ -161,7 +166,7 @@
   resize: vertical;
 }
 
-.production-quiz :is(input, textarea, summary):focus-visible {
+.production-quiz :is(input, textarea):focus-visible {
   outline: 2px solid #385734;
   outline-offset: 2px;
 }
@@ -192,15 +197,11 @@
   margin-top: 10px;
 }
 
-.production-quiz__nav,
-.production-quiz__result-actions {
+.production-quiz__nav {
   display: flex;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.production-quiz__nav {
-  justify-content: flex-end;
   margin-top: 16px;
 }
 
@@ -209,10 +210,32 @@
 }
 
 .production-quiz__result {
-  margin-top: 18px;
-  padding: 14px;
-  border-radius: 8px;
-  background: #edf3ee;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 270px;
+  padding: 16px;
+  text-align: center;
+}
+
+.production-quiz__check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e8eee7;
+  color: var(--production-green);
+  font-size: 32px;
+}
+
+.production-quiz__result h3 {
+  margin: 0;
+  color: var(--production-ink);
+  font-size: clamp(24px, 17px + 1vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
 }
 
 .production-quiz__result p {
@@ -221,22 +244,8 @@
   line-height: 1.45;
 }
 
-.production-quiz__result-actions,
-.production-quiz__result details {
-  margin-top: 10px;
-}
-
-.production-quiz__result summary {
-  color: var(--production-green);
-  cursor: pointer;
-}
-
-.production-quiz__result textarea {
-  margin-top: 7px;
-}
-
-.production-quiz__copy-status:not(:empty) {
-  margin-top: 7px;
+.production-quiz__result .production__button {
+  margin-top: 4px;
 }
 
 @media (max-width: 850px) {
@@ -262,5 +271,14 @@
 
   .production-quiz__nav .production__button--primary {
     flex: 1 1 auto;
+  }
+
+  .production-quiz__result {
+    min-height: 240px;
+    padding-inline: 0;
+  }
+
+  .production-quiz__result .production__button {
+    width: 100%;
   }
 }
