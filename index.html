@@ -16,20 +16,10 @@
   <script defer src="./production-assets/production-demo.js"></script>
 </head>
 <body>
+<div class="wrapper-page">
 <header class="header" data-header="main">
         <div class="main-container max-width">
-            <div class="mobile-search" data-header="mobile-search">
-            <div class="search" data-search="main">
-                    <form action="#" class="search__form">
-                        <input type="text" class="search__input" placeholder="Поиск" data-search="input" name="q">
-                        <button class="search__btn">
-                            <svg class="search__icon">
-                                <use xlink:href="./local/templates/affetta/assets/icons/sprite-svg.svg#lupa"></use>
-                            </svg>
-                        </button>
-                    </form>
-                    <div class="search__wrapper-results" style="display: none;"></div>
-                </div></div>
+            <div class="mobile-search" data-header="mobile-search"></div>
             <div class="header__wrapper-nav" data-header="wrapper-nav" style="max-height: 972px;">
                 <div class="header__wrapper-catalog" data-header="wrapper-catalog">
                     <ul class="header__list-catalog list-reset">
@@ -543,6 +533,17 @@
                         </svg>
                     </a>
                                 
+                <div class="search" data-search="main">
+                    <form action="#" class="search__form">
+                        <input type="text" class="search__input" placeholder="Поиск" data-search="input" name="q">
+                        <button class="search__btn">
+                            <svg class="search__icon">
+                                <use xlink:href="./local/templates/affetta/assets/icons/sprite-svg.svg#lupa"></use>
+                            </svg>
+                        </button>
+                    </form>
+                    <div class="search__wrapper-results" style="display: none;"></div>
+                </div>
                 <div class="header__wrapper-main-links">
                     <div class="header__block-main-link-icon head-search" data-header="btn-search">
                         <svg class="header__main-link-icon" style="filter: invert()">
@@ -1320,7 +1321,7 @@
                                                             <svg class="footer__contact-icon">
                                     <use xlink:href="./local/templates/affetta/assets/icons/sprite-svg.svg#geo-location"></use>
                                 </svg>
-                                <span class="footer__contact-text">г. Москва, <br>2-й Иртышский проезд, <br>дом 4, стр. 1А</span>
+                                <span class="footer__contact-text">г. Москва, <br>Чермянский проезд, <br>дом 5, стр. 3</span>
                                                             </a>
                             
                                                 <div class="social-network">
@@ -1371,5 +1372,6 @@
         </div>
     </div>
 </footer>
+</div>
 </body>
 </html>
