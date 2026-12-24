@@ -172,6 +172,12 @@
   margin: 2px 0 0;
 }
 
+@media (900px < width <= 960px) {
+  .production--v2 #felt .production__feature {
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  }
+}
+
 @media (max-width: 900px) {
   .production--v2 .production__intro {
     grid-template-areas: "intro" "directions" "note";
