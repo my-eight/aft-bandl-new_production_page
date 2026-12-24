@@ -43,6 +43,10 @@
   object-position: center 61%;
 }
 
+.production--v2 .production__index-link--oils {
+  background: #dce5d8;
+}
+
 .production--v2 .production__index-link--oils .production__index-photo {
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -54,6 +58,10 @@
   align-items: start;
   gap: 10px;
   padding: clamp(12px, 1.4vw, 22px);
+}
+
+.production--v2 .production__index-link--oils .production__index-content {
+  background: #f3efe6;
 }
 
 .production--v2 .production__index-title {
